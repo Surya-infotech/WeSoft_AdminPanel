@@ -53,20 +53,20 @@ export const exportExecutiveDashboardPdf = async ({
     container.style.boxSizing = 'border-box';
 
     container.innerHTML = `
-        <div style="border-bottom: 2px solid #10b981; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div style="border-bottom: 2px solid #6200EA; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
             <div>
-                <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">WeSoft SaaS</h1>
-                <p style="margin: 4px 0 0; font-size: 14px; font-weight: 600; color: #10b981; text-transform: uppercase; letter-spacing: 0.5px;">
+                <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #100B29; letter-spacing: -0.5px;">WeSoft SaaS</h1>
+                <p style="margin: 4px 0 0; font-size: 14px; font-weight: 600; color: #6200EA; text-transform: uppercase; letter-spacing: 0.5px;">
                     ${escapeHtml(translations.executivereporttitle)}
                 </p>
             </div>
             <div style="text-align: right;">
-                <p style="margin: 0; font-size: 11px; color: #94a3b8;">${escapeHtml(translations.generatedon)} ${escapeHtml(formattedDate)}</p>
+                <p style="margin: 0; font-size: 11px; color: #696477;">${escapeHtml(translations.generatedon)} ${escapeHtml(formattedDate)}</p>
             </div>
         </div>
 
         <div style="margin-bottom: 22px;">
-            <h2 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin: 0 0 10px; font-weight: 700; border-left: 3px solid #10b981; padding-left: 8px;">
+            <h2 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin: 0 0 10px; font-weight: 700; border-left: 3px solid #6200EA; padding-left: 8px;">
                 ${escapeHtml(translations.saasgrowthsection)}
             </h2>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">

@@ -25,13 +25,13 @@ function getGeneratedDateTime() {
 
 function getThemePrimaryRgbForPdf() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
-    if (!raw) return 'rgb(2, 136, 2)';
+    if (!raw) return 'rgb(98, 0, 234)';
     if (/^rgb/i.test(raw)) return raw;
     let hex = raw.replace('#', '');
     if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
-    if (hex.length !== 6) return 'rgb(2, 136, 2)';
+    if (hex.length !== 6) return 'rgb(98, 0, 234)';
     const n = parseInt(hex, 16);
-    if (Number.isNaN(n)) return 'rgb(2, 136, 2)';
+    if (Number.isNaN(n)) return 'rgb(98, 0, 234)';
     return `rgb(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255})`;
 }
 
@@ -46,7 +46,7 @@ function hexToRgb(hex) {
 }
 
 function resolveThemeColors(themeHex) {
-    const hex = themeHex && /^#?[0-9a-f]{3,6}$/i.test(String(themeHex).trim()) ? String(themeHex).trim() : '#028802';
+    const hex = themeHex && /^#?[0-9a-f]{3,6}$/i.test(String(themeHex).trim()) ? String(themeHex).trim() : '#6200EA';
     const normalizedHex = hex.startsWith('#') ? hex : `#${hex}`;
     return {
         hex: normalizedHex,
@@ -208,7 +208,7 @@ async function loadLogoDataUrl(logoUrl) {
 }
 
 async function fetchInvoiceBranding(adminPanelBackendPath) {
-    const empty = { logoUrl: '/logo.png', softwareName: 'WeSoft', primaryColor: '#028802', company: {} };
+    const empty = { logoUrl: '/logo.png', softwareName: 'WeSoft', primaryColor: '#6200EA', company: {} };
     if (!adminPanelBackendPath) return empty;
 
     try {
@@ -230,7 +230,7 @@ async function fetchInvoiceBranding(adminPanelBackendPath) {
         return {
             logoUrl: '/logo.png',
             softwareName: 'WeSoft',
-            primaryColor: '#028802',
+            primaryColor: '#6200EA',
             company: {
                 email: general.email || '',
                 phone: general.phone || '',
