@@ -1,0 +1,80 @@
+@use "Scss/Customize/var.scss" as var;
+@use "Scss/Customize/Mixin/form_mixin.scss" as form_mixin;
+@use "Scss/Pages/Custom/searchinput.scss";
+@use "Scss/Pages/Custom/exportmodal.scss";
+
+.export-icon-btn {
+    color: var(--primary-color) !important;
+    background-color: transparent !important;
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--primary-color) 8%, transparent) !important;
+    }
+}
+
+.radio-group {
+    @include form_mixin.radio_group;
+    gap: 35px;
+}
+
+* {
+    margin: 0;
+    font-family: "Poppins", sans-serif !important;
+}
+
+[dir="rtl"],
+body.rtl-mode {
+    direction: rtl;
+    text-align: right;
+
+    &, * {
+        font-family: "Noto Sans Arabic", "Poppins", sans-serif !important;
+    }
+}
+
+body {
+    background-color: var(--body-background-color) !important; 
+    color: var(--text-color) !important;
+    padding-bottom: 25px !important;
+}
+
+/* Premium default text smoothing */
+body, button, input, textarea {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+    background-color: transparent !important;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+    background-color: transparent !important;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+    background-color: var.$hover_color !important;
+    border-radius: 10px !important;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: var.$hover_color !important;
+}
+
+/* Global standard for empty table message row */
+.tablediv table tbody tr td[colspan],
+table tbody tr td[colspan] {
+    text-align: center !important;
+    vertical-align: middle !important;
+    height: 55px !important;
+    padding: 14px !important;
+    color: var.$table_td_font_color !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-bottom: 0.1px solid var(--border-color) !important;
+}

@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Coupon-container {
+    @include mixin.main_page;
+
+    .coupon-container {
+        @include mixin.page;
+
+        .coupon-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .coupon-form-container {
+            @include mixin.page_size;
+
+            .coupon-header {
+                @include mixin.page_header;
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}

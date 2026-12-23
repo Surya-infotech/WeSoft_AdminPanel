@@ -1,0 +1,110 @@
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.PaymentGatewaySetting-container {
+    .gateway-subtabs {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .gateway-subtab-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            border-radius: var(--radius-md, 8px);
+            border: 1.5px solid var(--border-color);
+            background: var(--card-bg, #ffffff);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border-color: var(--primary-color);
+                color: var(--primary-color);
+                background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+            }
+
+            &.active {
+                border-color: var(--primary-color);
+                background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                color: var(--primary-color);
+                box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.05));
+            }
+
+            .gateway-tab-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 22px;
+                height: 22px;
+
+                svg {
+                    width: 20px;
+                    height: 20px;
+                }
+
+                &.razorpay-icon {
+                    color: #0c2340;
+                }
+
+                &.paypal-icon {
+                    color: #003087;
+                }
+
+                &.stripe-icon {
+                    color: #635bff;
+                }
+            }
+
+            &.active .gateway-tab-icon {
+
+                &.razorpay-icon,
+                &.paypal-icon,
+                &.stripe-icon {
+                    color: var(--primary-color);
+                }
+            }
+
+            .gateway-tab-name {
+                font-weight: 600;
+                letter-spacing: 0.02em;
+            }
+        }
+    }
+
+    .gateway-card {
+        .form-row {
+            @include form_mixin.form-row;
+        }
+
+        .form-group {
+            label {
+                @include form_mixin.form_label;
+            }
+
+            input:not([type="radio"]) {
+                @include form_mixin.form_input;
+            }
+
+            .MuiFormControlLabel-root {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+        }
+    }
+}

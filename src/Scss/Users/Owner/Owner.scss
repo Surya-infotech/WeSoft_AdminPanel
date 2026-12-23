@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Owner-container {
+    @include mixin.main_page;
+
+    .owner-container {
+        @include mixin.page;
+
+        .owner-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .owner-form-container {
+            @include mixin.page_size;
+
+            .owner-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}

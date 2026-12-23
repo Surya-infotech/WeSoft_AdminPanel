@@ -1,0 +1,136 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+@use "../../Customize/var.scss" as var;
+
+.AddPlan-container {
+    @include mixin.main_page;
+
+    .Addplan-container {
+        @include mixin.page;
+
+        .Addplan-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addplan-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form-row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input:not([type="radio"]) {
+                    @include form_mixin.form_input;
+                }
+
+                .radio-group {
+                    @include form_mixin.radio_group;
+                    gap: 35px;
+                }
+            }
+
+            .plan-limits-group {
+                margin-bottom: 20px;
+                display: flex;
+                flex-direction: column;
+
+                .plan-limits-row {
+                    display: flex;
+                    gap: 10px;
+                    margin-bottom: 15px;
+                    align-items: flex-end;
+                    flex-wrap: wrap;
+
+                    .plan-limits-page {
+                        flex: 1;
+                        width: 50% !important;
+                    }
+
+                    .plan-limits-limit {
+                        flex: 2;
+                        width: 50% !important;
+
+                        label {
+                            @include form_mixin.form_label;
+                        }
+
+                        input {
+                            @include form_mixin.form_input;
+                        }
+                    }
+
+                    .plan-limits-delete-btn,
+                    .plan-limits-add-btn {
+                        height: 38px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        min-width: 38px;
+                        padding: 0;
+                        margin-bottom: 15px;
+                    }
+                }
+            }
+
+            .modules-access-section {
+                margin-top: 25px;
+                margin-bottom: 25px;
+
+                .modules-access-heading {
+                    @include form_mixin.form_label;
+                    font-size: 15px;
+                    font-weight: 600 !important;
+                    margin-bottom: 15px !important;
+                }
+
+                .modules-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                    gap: 15px 20px;
+
+                    .module-item {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 10px 14px;
+                        background-color: var(--form-input-color);
+                        border: var.$form_input_border_color !important;
+                        border-radius: var(--radius-sm);
+
+                        label {
+                            @include form_mixin.form_label;
+                            font-weight: 500 !important;
+                            margin-bottom: 0 !important;
+                            cursor: pointer;
+                        }
+                    }
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}

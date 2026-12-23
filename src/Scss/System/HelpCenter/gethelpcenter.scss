@@ -1,0 +1,64 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .helpcentertable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+
+            .helpcenter-issuename-th,
+            .helpcenter-issuename-cell {
+                width: 200px;
+                max-width: 200px;
+                min-width: 200px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .helpcenter-status-badge {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+
+            .helpcenter-status-pending {
+                background: #fff3e0;
+                color: #e65100;
+            }
+
+            .helpcenter-status-open {
+                background: #e3f2fd;
+                color: #1565c0;
+            }
+
+            .helpcenter-status-resolved {
+                background: #e8f5e9;
+                color: #2e7d32;
+            }
+
+            .tdclick {
+                @include table_mixin.table_tdclick;
+                cursor: pointer;
+            }
+        }
+    }
+}

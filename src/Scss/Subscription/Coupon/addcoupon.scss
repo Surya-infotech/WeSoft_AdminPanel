@@ -1,0 +1,81 @@
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.AddCoupon-container {
+    @include mixin.main_page;
+
+    .Addcoupon-container {
+        @include mixin.page;
+
+        .Addcoupon-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addcoupon-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form-row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input:not([type="radio"]),
+                textarea.form-control {
+                    width: 100%;
+                    @include form_mixin.form_input;
+                }
+
+                textarea.form-control {
+                    resize: vertical;
+                    min-height: 100px;
+                }
+
+                .description-counter {
+                    text-align: right;
+                    font-size: 12px;
+                    color: inherit;
+                    margin-top: 4px;
+                    transition: color 0.2s ease;
+
+                    &.max-reached {
+                        color: #d32f2f;
+                        font-weight: 500;
+                    }
+                }
+
+                .percentage-sign {
+                    font-weight: 500;
+                }
+
+                .radio-group {
+                    @include form_mixin.radio_group;
+                    gap: 35px;
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}

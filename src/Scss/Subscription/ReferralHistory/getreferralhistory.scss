@@ -1,0 +1,88 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .referralhistorytable {
+        @include table_mixin.table;
+
+        thead th {
+            @include table_mixin.table_thead;
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+                height: auto !important;
+                min-height: 55px !important;
+            }
+        }
+
+        td {
+            @include table_mixin.table_td;
+        }
+
+        .owner-cell {
+            white-space: normal;
+            text-align: left;
+        }
+
+        .owner-container {
+            align-items: center;
+
+            .owner-image {
+                flex-shrink: 0;
+                width: 45px;
+                height: 45px;
+                min-width: 45px;
+                min-height: 45px;
+                margin-left: 15px !important;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+            }
+        }
+
+        .owner-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+
+            .owner-name {
+                font-size: 0.875rem;
+                color: var(--text-color);
+                line-height: 1.3;
+            }
+
+            .owner-email {
+                font-size: 0.8125rem;
+                color: color-mix(in srgb, var(--text-color) 65%, transparent);
+                line-height: 1.3;
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            .action-icon {
+                padding: 4px;
+                transition: all 0.2s ease;
+
+                &.view-icon {
+                    color: #2e7d32;
+
+                    &:hover {
+                        color: #1b5e20;
+                        background-color: rgba(0, 0, 0, 0.05);
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.ReferralHistory-container {
+    @include mixin.main_page;
+
+    .referralhistory-container {
+        @include mixin.page;
+
+        .referralhistory-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .referralhistory-form-container {
+            @include mixin.page_size;
+
+            .referralhistory-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}

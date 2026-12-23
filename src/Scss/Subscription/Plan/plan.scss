@@ -1,0 +1,29 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Plan-container {
+    @include mixin.main_page;
+
+    .plan-container {
+        @include mixin.page;
+
+        .plan-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .plan-form-container {
+            @include mixin.page_size;
+
+            .plan-header {
+                @include mixin.page_header;
+
+                .add-new-btn {
+                    @include mixin.add_new_btn;
+                }
+            }
+        }
+    }
+}

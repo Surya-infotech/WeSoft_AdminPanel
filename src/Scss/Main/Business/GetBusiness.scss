@@ -1,0 +1,220 @@
+@use "../../Customize/Mixin/table_mixin.scss" as table_mixin;
+@use "../../Customize/var.scss" as var;
+
+.tablediv {
+    @include table_mixin.main_table;
+
+    .businesstable {
+        @include table_mixin.table;
+
+        thead {
+            th {
+                @include table_mixin.table_thead;
+            }
+
+            td {
+                @include table_mixin.table_td;
+            }
+        }
+
+        tbody {
+            tr {
+                @include table_mixin.table_tr;
+            }
+
+            td {
+                @include table_mixin.table_td;
+                vertical-align: middle !important;
+
+                .business-website-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 4px 12px;
+                    border-radius: 20px;
+                    background-color: color-mix(in srgb, var(--primary-color) 8%, var(--form-input-color, #ffffff));
+                    border: 1px solid color-mix(in srgb, var(--primary-color) 25%, var(--border-color, rgba(0, 0, 0, 0.12)));
+                    color: var(--primary-color);
+                    text-decoration: none;
+                    font-size: 12px;
+                    font-weight: 500;
+                    line-height: 1.3;
+                    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+                    direction: ltr;
+                    unicode-bidi: isolate;
+                    max-width: 280px;
+                    cursor: pointer;
+
+                    .website-icon {
+                        font-size: 15px !important;
+                        flex-shrink: 0;
+                        color: var(--primary-color);
+                        transition: color 0.2s ease;
+                    }
+
+                    .website-text {
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+
+                    .open-icon {
+                        font-size: 12px !important;
+                        flex-shrink: 0;
+                        opacity: 0.8;
+                        color: var(--primary-color);
+                        transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+                    }
+
+                    &:hover {
+                        background-color: var(--primary-color);
+                        color: #ffffff;
+                        border-color: var(--primary-color);
+                        box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 30%, transparent);
+
+                        .website-icon {
+                            color: #ffffff;
+                        }
+
+                        .open-icon {
+                            opacity: 1;
+                            color: #ffffff;
+                            transform: translate(2px, -2px);
+                        }
+                    }
+                }
+
+                .no-website-text {
+                    color: var(--muted-text, #94a3b8);
+                    font-weight: 500;
+                    display: inline-block;
+                    text-align: center;
+                }
+            }
+        }
+
+        .business-cell {
+            white-space: normal;
+            text-align: left;
+            vertical-align: middle !important;
+        }
+
+        .business-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 !important;
+            padding: 0 !important;
+
+            .business-image {
+                flex-shrink: 0;
+                width: 45px;
+                height: 45px;
+                min-width: 45px;
+                min-height: 45px;
+                margin-left: 15px !important;
+                border-radius: 50%;
+                object-fit: cover !important;
+                object-position: center;
+                display: block;
+            }
+        }
+
+        .business-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+            min-width: 0;
+
+            .business-name {
+                font-family: var.$font-family !important;
+                font-size: 14px;
+                font-weight: var.$table_td_font_weight !important;
+                color: var.$table_td_font_color !important;
+                line-height: 1.25;
+            }
+
+            .business-email {
+                font-family: var.$font-family;
+                font-size: 12px;
+                color: color-mix(in srgb, var(--text-color) 65%, transparent);
+                line-height: 1.2;
+            }
+        }
+
+        [dir="rtl"] &,
+        body.rtl-mode & {
+            .business-cell {
+                text-align: right;
+            }
+
+            .business-container .business-image {
+                margin-left: 0 !important;
+                margin-right: 15px !important;
+            }
+
+            .business-details {
+                align-items: flex-end;
+                text-align: right;
+            }
+        }
+
+        .website-ssl-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            .ssl-secure-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+                background: #ecfdf5;
+                color: #059669;
+                border: 1px solid rgba(5, 150, 105, 0.25);
+                border-radius: 12px;
+                padding: 2px 6px;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+            }
+        }
+
+        .onboarding-table-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .mini-progress-bar-track {
+                width: 60px;
+                height: 6px;
+                background: #f1f5f9;
+                border-radius: 4px;
+                overflow: hidden;
+
+                .mini-progress-bar-fill {
+                    height: 100%;
+                    background: #10b981;
+                    border-radius: 4px;
+                }
+            }
+
+            .mini-score-text {
+                font-size: 11px;
+                font-weight: 600;
+                color: var(--text-secondary, #64748b);
+            }
+        }
+
+        .btn-view-360 {
+            color: var(--primary-color, #10b981);
+            background: rgba(16, 185, 129, 0.08);
+            transition: all 0.2s;
+
+            &:hover {
+                background: var(--primary-color, #10b981);
+                color: #ffffff;
+            }
+        }
+    }
+}

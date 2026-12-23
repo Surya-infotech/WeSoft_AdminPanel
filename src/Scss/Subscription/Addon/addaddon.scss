@@ -1,0 +1,93 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+@use "../../Customize/var.scss" as var;
+
+.AddAddon-container {
+    @include mixin.main_page;
+
+    .Addaddon-container {
+        @include mixin.page;
+
+        .Addaddon-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .Addaddon-form-container {
+            @include mixin.page_size;
+
+            .form-row {
+                @include form_mixin.form-row;
+            }
+
+            .form-group {
+                label {
+                    @include form_mixin.form_label;
+                }
+
+                input:not([type="radio"]) {
+                    @include form_mixin.form_input;
+                }
+
+                .radio-group {
+                    @include form_mixin.radio_group;
+                    gap: 35px;
+                }
+            }
+
+            .modules-access-section {
+                margin-top: 25px;
+                margin-bottom: 25px;
+
+                .modules-access-heading {
+                    @include form_mixin.form_label;
+                    font-size: 15px;
+                    font-weight: 600 !important;
+                    margin-bottom: 15px !important;
+                }
+
+                .modules-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                    gap: 15px 20px;
+
+                    .module-item {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        padding: 10px 14px;
+                        background-color: var(--form-input-color);
+                        border: var.$form_input_border_color !important;
+                        border-radius: var(--radius-sm);
+
+                        label {
+                            @include form_mixin.form_label;
+                            font-weight: 500 !important;
+                            margin-bottom: 0 !important;
+                            cursor: pointer;
+                        }
+                    }
+                }
+            }
+
+            .button-group {
+                @include form_mixin.btn_group;
+
+                button {
+                    @include form_mixin.btn;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+
+            .cancelbtn {
+                @include form_mixin.cancel_btn;
+            }
+        }
+    }
+}

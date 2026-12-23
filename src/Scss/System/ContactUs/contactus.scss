@@ -1,0 +1,55 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.ContactUs-container {
+    @include mixin.main_page;
+
+    .contactus-container {
+        @include mixin.page;
+
+        .contactus-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .contactus-form-container {
+            @include mixin.page_size;
+
+            .contactus-header {
+                @include mixin.page_header;
+
+                .btn-email-all {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 8px 16px;
+                    border-radius: var(--radius-sm, 8px);
+                    background-color: var(--primary-color, #2e7d32);
+                    color: #ffffff;
+                    border: none;
+                    font-size: 13.5px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    white-space: nowrap;
+
+                    &:hover {
+                        background-color: color-mix(in srgb, var(--primary-color, #2e7d32) 85%, black);
+                        transform: translateY(-1px);
+                        box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
+                    }
+
+                    &:active {
+                        transform: translateY(0);
+                    }
+
+                    svg {
+                        font-size: 18px;
+                    }
+                }
+            }
+        }
+    }
+}

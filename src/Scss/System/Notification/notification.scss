@@ -1,0 +1,21 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.Notification-container {
+    @include mixin.main_page;
+
+    .notification-container {
+        @include mixin.page;
+
+        .notification-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .notification-form-container {
+            @include mixin.page_size;
+        }
+    }
+}

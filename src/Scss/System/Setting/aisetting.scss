@@ -1,0 +1,164 @@
+@use "../../Customize/Mixin/form_mixin.scss" as form_mixin;
+
+.AiSetting-container {
+    .gateway-subtabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .gateway-subtab-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            border-radius: var(--radius-md, 8px);
+            border: 1.5px solid var(--border-color);
+            background: var(--card-bg, #ffffff);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+                border-color: var(--primary-color);
+                color: var(--primary-color);
+                background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+            }
+
+            &.active {
+                border-color: var(--primary-color);
+                background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+                color: var(--primary-color);
+                box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.05));
+            }
+
+            .active-pill {
+                font-size: 0.72rem;
+                padding: 2px 8px;
+                border-radius: 999px;
+                background: color-mix(in srgb, var(--primary-color) 16%, transparent);
+                color: var(--primary-color);
+                font-weight: 700;
+            }
+        }
+    }
+
+    .ai-section-divider {
+        margin: 22px 0 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color);
+
+        h6 {
+            margin: 0 0 12px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+    }
+
+    .gateway-card {
+        .form-row {
+            @include form_mixin.form-row;
+        }
+
+        .form-group {
+            label {
+                @include form_mixin.form_label;
+            }
+
+            input:not([type="radio"]) {
+                @include form_mixin.form_input;
+            }
+
+            .MuiFormControlLabel-root {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+
+            .test-btn {
+                padding: 10px 20px;
+                border-radius: var(--radius-md, 8px);
+                border: 1.5px solid var(--primary-color);
+                background: transparent;
+                color: var(--primary-color);
+                font-weight: 600;
+                cursor: pointer;
+
+                &:hover:not(:disabled) {
+                    background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+                }
+
+                &:disabled {
+                    opacity: 0.6;
+                    cursor: not-allowed;
+                }
+            }
+
+            .submit-btn {
+                @include form_mixin.save_btn;
+            }
+        }
+    }
+
+    .ai-usage-card {
+        margin-top: 24px;
+        padding: 18px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md, 10px);
+        background: var(--card-bg, #ffffff);
+
+        .ai-usage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+
+            h6 {
+                margin: 0;
+                font-weight: 700;
+                color: var(--text-color);
+            }
+
+            span {
+                font-size: 0.85rem;
+                color: var(--muted-text-color, #64748b);
+            }
+        }
+
+        .ai-usage-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+
+            .kpi-box {
+                padding: 10px 14px;
+                border-radius: var(--radius-md, 8px);
+                border: 1px solid var(--border-color);
+                background: color-mix(in srgb, var(--primary-color) 4%, transparent);
+
+                .kpi-label {
+                    font-size: 0.78rem;
+                    color: var(--muted-text-color, #64748b);
+                }
+
+                .kpi-value {
+                    font-size: 1.15rem;
+                    font-weight: 700;
+                    color: var(--text-color);
+                }
+            }
+        }
+    }
+}

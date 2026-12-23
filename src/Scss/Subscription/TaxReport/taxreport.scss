@@ -1,0 +1,25 @@
+@use "../../Customize/Mixin/page_mixin.scss" as mixin;
+
+.TaxReport-container {
+    @include mixin.main_page;
+
+    .taxreport-container {
+        @include mixin.page;
+
+        .taxreport-headingname {
+            @include mixin.heading_name_text;
+
+            &::before {
+                @include mixin.heading_name;
+            }
+        }
+
+        .taxreport-form-container {
+            @include mixin.page_size;
+
+            .taxreport-header {
+                @include mixin.page_header;
+            }
+        }
+    }
+}
