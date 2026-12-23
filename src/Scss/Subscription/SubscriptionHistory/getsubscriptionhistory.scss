@@ -11,7 +11,7 @@
 
         &.active-kpi {
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            background: color-mix(in srgb, var(--primary-color, #10b981) 4%, var(--card-bg, #ffffff));
+            background: color-mix(in srgb, var(--primary-color, #6200EA) 4%, var(--card-bg, #ffffff));
         }
 
         &:focus-visible {
@@ -161,10 +161,10 @@
                 transition: all 0.2s ease;
 
                 &.view-icon {
-                    color: #2e7d32;
+                    color: #6200EA;
 
                     &:hover {
-                        color: #1b5e20;
+                        color: #4B00B5;
                         background-color: rgba(0, 0, 0, 0.05);
                         transform: scale(1.1);
                     }

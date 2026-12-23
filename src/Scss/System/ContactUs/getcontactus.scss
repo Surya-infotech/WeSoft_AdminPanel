@@ -14,7 +14,7 @@
         gap: 6px;
         padding: 8px 16px;
         border-radius: 8px;
-        background-color: var(--primary-color, #2e7d32);
+        background-color: var(--primary-color, #6200EA);
         color: #ffffff;
         border: none;
         font-size: 13px;
@@ -24,7 +24,7 @@
         white-space: nowrap;
 
         &:hover {
-            background-color: color-mix(in srgb, var(--primary-color, #2e7d32) 85%, black);
+            background-color: color-mix(in srgb, var(--primary-color, #6200EA) 85%, black);
             transform: translateY(-1px);
             box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
         }
@@ -88,7 +88,7 @@
             width: 20px;
             height: 20px;
             cursor: pointer;
-            accent-color: var(--primary-color, #2e7d32);
+            accent-color: var(--primary-color, #6200EA);
             border-radius: 4px;
             vertical-align: middle;
             display: inline-block;
@@ -138,7 +138,7 @@
                 transition: background-color 0.15s ease;
 
                 &.contactus-row--selected {
-                    background-color: color-mix(in srgb, var(--primary-color, #2e7d32) 12%, transparent) !important;
+                    background-color: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent) !important;
                 }
             }
 
@@ -236,20 +236,20 @@
                 }
 
                 .reply-icon {
-                    color: #2e7d32;
+                    color: #6200EA;
 
                     &:hover {
-                        color: #1b5e20;
+                        color: #4B00B5;
                         background-color: rgba(0, 0, 0, 0.05);
                         transform: scale(1.1);
                     }
                 }
 
                 .view-icon {
-                    color: #2e7d32;
+                    color: #6200EA;
 
                     &:hover {
-                        color: #1b5e20;
+                        color: #4B00B5;
                         background-color: rgba(0, 0, 0, 0.05);
                         transform: scale(1.1);
                     }
@@ -415,7 +415,7 @@
             gap: 12px;
 
             .contact-email-header-icon {
-                color: var(--primary-color, #2e7d32);
+                color: var(--primary-color, #6200EA);
                 font-size: 26px;
             }
 
@@ -467,7 +467,7 @@
             font-size: 13.5px;
 
             svg {
-                color: var(--primary-color, #2e7d32);
+                color: var(--primary-color, #6200EA);
             }
         }
 
@@ -485,8 +485,8 @@
             }
 
             &.selected {
-                background: #dcfce7;
-                color: #15803d;
+                background: #EDE5FF;
+                color: #4B00B5;
             }
 
             &.single {
@@ -595,9 +595,9 @@
                 }
 
                 &.active {
-                    color: var(--primary-color, #2e7d32);
-                    background: color-mix(in srgb, var(--primary-color, #2e7d32) 10%, transparent);
-                    border-color: color-mix(in srgb, var(--primary-color, #2e7d32) 30%, transparent);
+                    color: var(--primary-color, #6200EA);
+                    background: color-mix(in srgb, var(--primary-color, #6200EA) 10%, transparent);
+                    border-color: color-mix(in srgb, var(--primary-color, #6200EA) 30%, transparent);
                 }
 
                 svg {
@@ -731,16 +731,16 @@
         gap: 10px;
 
         .contact-email-send-btn {
-            background-color: var(--primary-color, #2e7d32);
-            border-color: var(--primary-color, #2e7d32);
+            background-color: var(--primary-color, #6200EA);
+            border-color: var(--primary-color, #6200EA);
             font-weight: 600;
             padding: 8px 20px;
             display: inline-flex;
             align-items: center;
 
             &:hover {
-                background-color: #1b5e20;
-                border-color: #1b5e20;
+                background-color: #4B00B5;
+                border-color: #4B00B5;
             }
         }
     }

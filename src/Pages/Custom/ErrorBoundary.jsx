@@ -46,7 +46,7 @@ class ErrorBoundary extends React.Component {
             type="button"
             onClick={this.handleReset}
             style={{
-              backgroundColor: "var(--primary-color, #16a34a)",
+              backgroundColor: "var(--primary-color, #6200EA)",
               color: "#ffffff",
               border: "none",
               borderRadius: "8px",

@@ -175,8 +175,8 @@
                 align-items: center;
                 justify-content: center;
                 flex-shrink: 0;
-                background: color-mix(in srgb, var(--primary-color, #10b981) 12%, transparent);
-                color: var(--primary-color, #10b981);
+                background: color-mix(in srgb, var(--primary-color, #6200EA) 12%, transparent);
+                color: var(--primary-color, #6200EA);
 
                 svg {
                     font-size: 20px;
@@ -658,7 +658,7 @@
                     .plan-badge {
                         display: inline-block;
                         background: color-mix(in srgb, var(--primary-color) 12%, transparent);
-                        color: var(--primary-color, #10b981);
+                        color: var(--primary-color, #6200EA);
                         border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
                         padding: 3px 10px;
                         border-radius: 6px;
@@ -689,7 +689,7 @@
                     .spent-amount {
                         font-weight: 800;
                         font-size: 14px;
-                        color: var(--primary-color, #10b981);
+                        color: var(--primary-color, #6200EA);
                     }
                 }
             }
@@ -917,12 +917,12 @@
 
                     &:hover {
                         background: #fcfdfd;
-                        border-color: #bbf7d0;
-                        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.08);
+                        border-color: #C8B6FF;
+                        box-shadow: 0 6px 18px rgba(98, 0, 234, 0.08);
                         transform: translateY(-2px);
 
                         .activity-arrow-wrap .item-arrow {
-                            color: #10b981;
+                            color: #6200EA;
                             transform: translateX(3px);
                         }
                     }
