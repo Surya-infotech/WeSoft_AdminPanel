@@ -34,7 +34,7 @@ const OwnerLogin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [formError, setFormError] = useState('');
     const FALLBACK_LOGO = `${import.meta.env.BASE_URL}logo.png`;
-    const softwareName = 'SavoryOps';
+    const softwareName = 'WeSoft';
     const HOME_URL = import.meta.env.VITE_HOME_URL || '/';
     const IS_DEMO_ENABLED = true;
     const DEMO_ADMIN_EMAIL = IS_DEMO_ENABLED ? import.meta.env.VITE_DEMO_ADMIN_EMAIL : '';

@@ -23,7 +23,7 @@ const AuditLogs = () => {
     const [exportLoading, setExportLoading] = useState(false);
 
     useEffect(() => {
-        document.title = `${translations.AuditLogs} | SavoryOps`;
+        document.title = `${translations.AuditLogs} | WeSoft`;
     }, [translations]);
 
     useEffect(() => {

@@ -3,8 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "license": "MIT",
-  "description": "System administration panel for SavoryOps restaurant management system. Manage users, currencies, settings, and promotional content.",
-  "author": "SavoryOps",
+  "description": "System administration panel for WeSoft restaurant management system. Manage users, currencies, settings, and promotional content.",
+  "author": "WeSoft",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,6 +1,6 @@
 /* eslint-env serviceworker */
 /* global firebase, clients, importScripts */
-// Firebase Cloud Messaging Service Worker for SavoryOps Admin Panel
+// Firebase Cloud Messaging Service Worker for WeSoft Admin Panel
 importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js');
 
@@ -29,7 +29,7 @@ self.addEventListener('activate', (event) => {
 // We only call showNotification manually if it is a data-only payload to prevent duplicates.
 messaging.onBackgroundMessage((payload) => {
   if (!payload.notification) {
-    const notificationTitle = payload.data?.title || "SavoryOps Notification";
+    const notificationTitle = payload.data?.title || "WeSoft Notification";
     const notificationOptions = {
       body: payload.data?.body || "",
       icon: payload.data?.icon || "/logo.png",

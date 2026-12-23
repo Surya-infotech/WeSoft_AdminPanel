@@ -1,5 +1,5 @@
 /**
- * Secure token storage bootstrap for SavoryOps AdminPanel.
+ * Secure token storage bootstrap for WeSoft AdminPanel.
  * - Moves Admin JWT out of persistent localStorage into sessionStorage and scrubs localStorage.
  * - Synchronizes active session tokens across tabs via BroadcastChannel.
  * - Injects `credentials: "include"` on API requests so the backend HttpOnly `admin_token` cookie

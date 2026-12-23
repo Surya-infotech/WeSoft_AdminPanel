@@ -55,7 +55,7 @@ export const exportExecutiveDashboardPdf = async ({
     container.innerHTML = `
         <div style="border-bottom: 2px solid #10b981; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
             <div>
-                <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">SavoryOps SaaS</h1>
+                <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px;">WeSoft SaaS</h1>
                 <p style="margin: 4px 0 0; font-size: 14px; font-weight: 600; color: #10b981; text-transform: uppercase; letter-spacing: 0.5px;">
                     ${escapeHtml(translations.executivereporttitle)}
                 </p>
@@ -218,7 +218,7 @@ export const exportExecutiveDashboardPdf = async ({
         const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
         pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-        pdf.save(`SavoryOps_Executive_Summary_${now.toISOString().slice(0, 10)}.pdf`);
+        pdf.save(`WeSoft_Executive_Summary_${now.toISOString().slice(0, 10)}.pdf`);
     } finally {
         if (container.parentNode) {
             container.parentNode.removeChild(container);

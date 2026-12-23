@@ -208,7 +208,7 @@ async function loadLogoDataUrl(logoUrl) {
 }
 
 async function fetchInvoiceBranding(adminPanelBackendPath) {
-    const empty = { logoUrl: '/logo.png', softwareName: 'SavoryOps', primaryColor: '#028802', company: {} };
+    const empty = { logoUrl: '/logo.png', softwareName: 'WeSoft', primaryColor: '#028802', company: {} };
     if (!adminPanelBackendPath) return empty;
 
     try {
@@ -229,7 +229,7 @@ async function fetchInvoiceBranding(adminPanelBackendPath) {
 
         return {
             logoUrl: '/logo.png',
-            softwareName: 'SavoryOps',
+            softwareName: 'WeSoft',
             primaryColor: '#028802',
             company: {
                 email: general.email || '',

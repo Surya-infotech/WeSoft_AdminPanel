@@ -157,7 +157,7 @@ export const setupForegroundNotificationListener = async (onReceive) => {
 
   onMessage(messaging, (payload) => {
     console.log("[FCM] Foreground notification received:", payload);
-    const title = payload.notification?.title || payload.data?.title || "SavoryOps Notification";
+    const title = payload.notification?.title || payload.data?.title || "WeSoft Notification";
     const body = payload.notification?.body || payload.data?.body || "";
     const icon = payload.notification?.icon || payload.data?.icon || "/logo.png";
     const tag = payload.data?.tag || payload.data?.type || `${title}_${body}`;

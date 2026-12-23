@@ -4,7 +4,7 @@ import FormSkeleton from './FormSkeleton';
 import DetailSkeleton from './DetailSkeleton';
 
 /**
- * Full page skeleton matching the standard SavoryOps page layout:
+ * Full page skeleton matching the standard WeSoft page layout:
  * - Outer page margins (margin: 15px 2% 80px 2%)
  * - Page heading bullet + title shimmer
  * - White rounded card container (border-radius: 16px, shadow, padding)
