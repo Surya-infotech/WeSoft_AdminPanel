@@ -7,12 +7,12 @@
  */
 
 const COOKIE_SESSION_MARKER = "cookie_session";
-const AUTH_SYNC_CHANNEL = "savoryops_admin_auth_sync";
-export const AUTH_SESSION_SYNCED_EVENT = "savoryops:admin-session-synced";
-export const AUTH_SESSION_CLEARED_EVENT = "savoryops:admin-session-cleared";
+const AUTH_SYNC_CHANNEL = "wesoft_admin_auth_sync";
+export const AUTH_SESSION_SYNCED_EVENT = "wesoft:admin-session-synced";
+export const AUTH_SESSION_CLEARED_EVENT = "wesoft:admin-session-cleared";
 
 let syncConfig = {
-  adminTokenKey: "savoryopsadmin_token",
+  adminTokenKey: "wesoftadmin_token",
 };
 let authChannel = null;
 
@@ -51,7 +51,7 @@ const isBackendRequest = (url = "", backendUrl = "") => {
 };
 
 export const initSecureTokenStorage = ({
-  adminTokenKey = "savoryopsadmin_token",
+  adminTokenKey = "wesoftadmin_token",
   backendUrl = "",
 } = {}) => {
   if (typeof window === "undefined") return;

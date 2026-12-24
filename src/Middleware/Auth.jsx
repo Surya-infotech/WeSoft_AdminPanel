@@ -8,7 +8,7 @@ import {
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-    const tokenname = import.meta.env.VITE_AdminTOKEN_NAME || "savoryopsadmin_token";
+    const tokenname = import.meta.env.VITE_AdminTOKEN_NAME || "wesoftadmin_token";
 
     const [token, setToken] = useState(() => localStorage.getItem(tokenname));
     const [isAuthReady, setIsAuthReady] = useState(() => Boolean(localStorage.getItem(tokenname)));

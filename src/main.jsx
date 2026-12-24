@@ -5,7 +5,7 @@ import { AuthProvider } from './Middleware/Auth.jsx';
 import { initSecureTokenStorage } from './utils/secureTokenStorage.js';
 
 initSecureTokenStorage({
-  adminTokenKey: import.meta.env.VITE_AdminTOKEN_NAME || 'savoryopsadmin_token',
+  adminTokenKey: import.meta.env.VITE_AdminTOKEN_NAME || 'wesoftadmin_token',
   backendUrl: import.meta.env.VITE_BACKEND_URL || '',
 });
 
