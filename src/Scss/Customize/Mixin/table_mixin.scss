@@ -301,18 +301,18 @@
                 }
             }
             &:nth-child(4n + 2) {
-                border-left: 4px solid #0d9488;
+                border-left: 4px solid #6200EA;
                 [dir="rtl"] &,
                 body.rtl-mode & {
                     border-left: 1px solid var(--border-color, #e2e8f0);
-                    border-right: 4px solid #0d9488;
+                    border-right: 4px solid #6200EA;
                 }
                 .kpi-icon-box {
-                    background: color-mix(in srgb, #0d9488 12%, transparent);
-                    color: #0d9488;
+                    background: color-mix(in srgb, #6200EA 12%, transparent);
+                    color: #6200EA;
                 }
                 .kpi-value {
-                    color: #0d9488;
+                    color: #6200EA;
                 }
             }
             &:nth-child(4n + 3) {
