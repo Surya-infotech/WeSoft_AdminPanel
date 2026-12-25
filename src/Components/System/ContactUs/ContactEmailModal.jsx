@@ -338,7 +338,7 @@ const ContactEmailModal = ({
                                         )}
                                     </div>
                                     <div className="preview-footer-note">
-                                        &copy; {new Date().getFullYear()} WeSoft Technologies. {translations.replyto} info@wesoft.az
+                                        &copy; {new Date().getFullYear()} VVE AZ LLC. {translations.replyto} info@wesoft.az
                                     </div>
                                 </div>
                             )}
