@@ -16,7 +16,7 @@ export const AuthProvider = ({ children }) => {
     const storetoken = useCallback((serverToken) => {
         const value = serverToken || "cookie_session";
         localStorage.setItem(tokenname, value);
-        localStorage.setItem("savoryops_last_activity", String(Date.now()));
+        localStorage.setItem("wesoft_last_activity", String(Date.now()));
         setToken(value);
         setIsAuthReady(true);
     }, [tokenname]);
@@ -25,7 +25,7 @@ export const AuthProvider = ({ children }) => {
         const { localOnly = false } = options;
         setToken("");
         localStorage.removeItem(tokenname);
-        localStorage.removeItem("savoryops_last_activity");
+        localStorage.removeItem("wesoft_last_activity");
         if (localOnly) return;
 
         const backendPath = import.meta.env.VITE_BACKEND_URL;

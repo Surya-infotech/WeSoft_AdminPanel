@@ -3,7 +3,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 // Default thresholds: 15 minutes warning, 20 minutes total logout (5 minutes grace period)
 const DEFAULT_WARNING_MS = 15 * 60 * 1000; // 15 minutes = 900,000 ms
 const DEFAULT_LOGOUT_MS = 20 * 60 * 1000;  // 20 minutes = 1,200,000 ms
-const STORAGE_KEY = "savoryops_last_activity";
+const STORAGE_KEY = "wesoft_last_activity";
 
 /**
  * Custom hook to track user activity and trigger warning / auto-logout on inactivity.
