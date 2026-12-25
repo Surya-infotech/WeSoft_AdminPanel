@@ -72,7 +72,7 @@ export const requestAdminNotificationPermission = async (token) => {
     }
 
     // Check if this token was already saved in this browser session
-    const lastSavedToken = localStorage.getItem("SAVORYOPS_ADMIN_FCM_TOKEN");
+    const lastSavedToken = localStorage.getItem("WESOFT_ADMIN_FCM_TOKEN");
     if (lastSavedToken === fcmToken) {
       return fcmToken;
     }
@@ -94,7 +94,7 @@ export const requestAdminNotificationPermission = async (token) => {
       });
 
       if (response.ok) {
-        localStorage.setItem("SAVORYOPS_ADMIN_FCM_TOKEN", fcmToken);
+        localStorage.setItem("WESOFT_ADMIN_FCM_TOKEN", fcmToken);
         console.log("✅ Admin FCM token registered successfully with server.");
       } else {
         console.warn("[FCM] Failed to save token on backend:", response.status);
@@ -114,7 +114,7 @@ export const requestAdminNotificationPermission = async (token) => {
  * @param {string} token - Admin JWT token
  */
 export const removeAdminFcmToken = async (token) => {
-  const fcmToken = localStorage.getItem("SAVORYOPS_ADMIN_FCM_TOKEN");
+  const fcmToken = localStorage.getItem("WESOFT_ADMIN_FCM_TOKEN");
   if (!fcmToken) return;
 
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
@@ -134,7 +134,7 @@ export const removeAdminFcmToken = async (token) => {
     } catch (err) {
       console.error("[FCM] Error removing admin FCM token:", err);
     } finally {
-      localStorage.removeItem("SAVORYOPS_ADMIN_FCM_TOKEN");
+      localStorage.removeItem("WESOFT_ADMIN_FCM_TOKEN");
     }
   }
 };
@@ -174,7 +174,7 @@ export const setupForegroundNotificationListener = async (onReceive) => {
 
     // Dispatch custom window event for in-app real-time notification list refresh
     try {
-      window.dispatchEvent(new CustomEvent("savoryops_notification_received", { detail: payload }));
+      window.dispatchEvent(new CustomEvent("wesoft_notification_received", { detail: payload }));
     } catch {
       // Ignore
     }

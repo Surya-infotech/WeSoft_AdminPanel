@@ -20,11 +20,11 @@ import '../../../Scss/System/Notification/getnotification.scss';
 
 const notifySync = (source = 'GetNotification') => {
     try {
-        window.dispatchEvent(new CustomEvent('savoryops_notification_received', { detail: { source } }));
-        localStorage.setItem('savoryops_notification_sync', `${source}_${Date.now()}`);
+        window.dispatchEvent(new CustomEvent('wesoft_notification_received', { detail: { source } }));
+        localStorage.setItem('wesoft_notification_sync', `${source}_${Date.now()}`);
     } catch {
         try {
-            window.dispatchEvent(new Event('savoryops_notification_received'));
+            window.dispatchEvent(new Event('wesoft_notification_received'));
         } catch { /* ignore */ }
     }
 };
@@ -109,14 +109,14 @@ const GetNotification = ({ searchValue, onSearchChange }) => {
             fetchNotifications(false);
         };
         const handleStorage = (e) => {
-            if (e.key === 'savoryops_notification_sync' && !e.newValue?.startsWith('GetNotification_')) {
+            if (e.key === 'wesoft_notification_sync' && !e.newValue?.startsWith('GetNotification_')) {
                 fetchNotifications(false);
             }
         };
-        window.addEventListener('savoryops_notification_received', handlePush);
+        window.addEventListener('wesoft_notification_received', handlePush);
         window.addEventListener('storage', handleStorage);
         return () => {
-            window.removeEventListener('savoryops_notification_received', handlePush);
+            window.removeEventListener('wesoft_notification_received', handlePush);
             window.removeEventListener('storage', handleStorage);
         };
     }, [fetchNotifications]);

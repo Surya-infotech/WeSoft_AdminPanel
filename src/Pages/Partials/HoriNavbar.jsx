@@ -27,11 +27,11 @@ import { useFiscalYear } from '../../Context/FiscalYearContext';
 
 const notifySync = (source = 'HoriNavbar') => {
     try {
-        window.dispatchEvent(new CustomEvent('savoryops_notification_received', { detail: { source } }));
-        localStorage.setItem('savoryops_notification_sync', `${source}_${Date.now()}`);
+        window.dispatchEvent(new CustomEvent('wesoft_notification_received', { detail: { source } }));
+        localStorage.setItem('wesoft_notification_sync', `${source}_${Date.now()}`);
     } catch {
         try {
-            window.dispatchEvent(new Event('savoryops_notification_received'));
+            window.dispatchEvent(new Event('wesoft_notification_received'));
         } catch { /* ignore */ }
     }
 };
@@ -134,15 +134,15 @@ const HoriNavbar = () => {
             fetchNotifications();
         };
         const handleStorage = (e) => {
-            if (e.key === 'savoryops_notification_sync' && !e.newValue?.startsWith('HoriNavbar_')) {
+            if (e.key === 'wesoft_notification_sync' && !e.newValue?.startsWith('HoriNavbar_')) {
                 fetchNotifications();
             }
         };
-        window.addEventListener('savoryops_notification_received', handlePush);
+        window.addEventListener('wesoft_notification_received', handlePush);
         window.addEventListener('storage', handleStorage);
         const interval = setInterval(fetchNotifications, 60000);
         return () => {
-            window.removeEventListener('savoryops_notification_received', handlePush);
+            window.removeEventListener('wesoft_notification_received', handlePush);
             window.removeEventListener('storage', handleStorage);
             clearInterval(interval);
         };
