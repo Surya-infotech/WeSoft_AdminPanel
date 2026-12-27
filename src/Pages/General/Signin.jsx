@@ -36,9 +36,6 @@ const OwnerLogin = () => {
     const FALLBACK_LOGO = `${import.meta.env.BASE_URL}logo.png`;
     const softwareName = 'WeSoft';
     const HOME_URL = import.meta.env.VITE_HOME_URL || '/';
-    const IS_DEMO_ENABLED = true;
-    const DEMO_ADMIN_EMAIL = IS_DEMO_ENABLED ? import.meta.env.VITE_DEMO_ADMIN_EMAIL : '';
-    const DEMO_ADMIN_PASSWORD = IS_DEMO_ENABLED ? import.meta.env.VITE_DEMO_ADMIN_PASSWORD : '';
 
 
     const languages = getLanguageOptions();
@@ -163,13 +160,6 @@ const OwnerLogin = () => {
         await performLogin(email, password);
     };
 
-    const handleDemoSuperAdminLogin = async () => {
-        if (!IS_DEMO_ENABLED || !DEMO_ADMIN_EMAIL || !DEMO_ADMIN_PASSWORD || isLoading) return;
-        setEmail(DEMO_ADMIN_EMAIL);
-        setPassword(DEMO_ADMIN_PASSWORD);
-        await performLogin(DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD);
-    };
-
 
     return (<>
         {showWarning && <WarningModal message={warningMessage} onClose={() => setShowWarning(false)} />}
@@ -242,28 +232,6 @@ const OwnerLogin = () => {
                     <button type="submit" className="login-button" disabled={isLoading}>
                         {isLoading ? translations.signingin : (translations.signin)}
                     </button>
-                    {IS_DEMO_ENABLED && DEMO_ADMIN_EMAIL && DEMO_ADMIN_PASSWORD && (
-                        <button
-                            type="button"
-                            className="demo-button"
-                            onClick={handleDemoSuperAdminLogin}
-                            disabled={isLoading}
-                        >
-                            <svg
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            </svg>
-                            {translations.demoSuperAdmin}
-                        </button>
-                    )}
                 </form>
             </div>
         </div>
