@@ -333,7 +333,7 @@ const General = () => {
                                     placeholder={translations.phonenumberplaceholder}
                                     value={normalizeToE164(phone)}
                                     onChange={handlePhoneChange}
-                                    defaultCountry="IN"
+                                    defaultCountry="AZ"
                                     required
                                 />
                                 {phoneError && (
